@@ -18,6 +18,9 @@ from isaaclab_arena.examples.example_environments.gr1_open_microwave_environment
 from isaaclab_arena.examples.example_environments.kitchen_pick_and_place_environment import (
     KitchenPickAndPlaceEnvironment,
 )
+from isaaclab_arena.examples.example_environments.packing_table_pick_and_place_environment import (
+    PackingTablePickAndPlaceEnvironment,
+)
 from isaaclab_arena.examples.example_environments.press_button_environment import PressButtonEnvironment
 
 # NOTE(alexmillane, 2025.09.04): There is an issue with type annotation in this file.
@@ -33,6 +36,7 @@ ExampleEnvironments = {
     KitchenPickAndPlaceEnvironment.name: KitchenPickAndPlaceEnvironment,
     GalileoPickAndPlaceEnvironment.name: GalileoPickAndPlaceEnvironment,
     GalileoG1LocomanipPickAndPlaceEnvironment.name: GalileoG1LocomanipPickAndPlaceEnvironment,
+    PackingTablePickAndPlaceEnvironment.name: PackingTablePickAndPlaceEnvironment,
     PressButtonEnvironment.name: PressButtonEnvironment,
 }
 
