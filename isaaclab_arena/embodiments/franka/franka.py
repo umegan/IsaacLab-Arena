@@ -5,9 +5,11 @@
 
 import torch
 from collections.abc import Sequence
+from dataclasses import MISSING
 from typing import Any
 
 import isaaclab.envs.mdp as mdp_isaac_lab
+import isaaclab.sim as sim_utils
 import isaaclab.utils.math as PoseUtils
 from isaaclab.assets.articulation.articulation_cfg import ArticulationCfg
 from isaaclab.assets.asset_base_cfg import AssetBaseCfg
@@ -20,6 +22,7 @@ from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.markers.config import FRAME_MARKER_CFG
+from isaaclab.sensors import CameraCfg, TiledCameraCfg
 from isaaclab.sensors.frame_transformer.frame_transformer_cfg import FrameTransformerCfg, OffsetCfg
 from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
 from isaaclab.utils import configclass
@@ -34,19 +37,34 @@ from isaaclab_arena.embodiments.franka.observations import gripper_pos
 from isaaclab_arena.utils.pose import Pose
 
 
+# Default camera offset pose
+_DEFAULT_CAMERA_OFFSET = Pose(position_xyz=(0.05123, -0.00992, -0.00682), rotation_wxyz=(0.08236, 0.70312, 0.70241, 0.07394))
+
+
 @register_asset
 class FrankaEmbodiment(EmbodimentBase):
     """Embodiment for the Franka robot."""
 
     name = "franka"
 
-    def __init__(self, enable_cameras: bool = False, initial_pose: Pose | None = None):
+    def __init__(
+        self,
+        enable_cameras: bool = False,
+        initial_pose: Pose | None = None,
+        camera_offset: Pose | None = _DEFAULT_CAMERA_OFFSET,
+        use_tiled_camera: bool = True,
+    ):
         super().__init__(enable_cameras, initial_pose)
         self.scene_config = FrankaSceneCfg()
         self.action_config = FrankaActionsCfg()
         self.observation_config = FrankaObservationsCfg()
         self.event_config = FrankaEventCfg()
         self.mimic_env = FrankaMimicEnv
+
+        # Create camera config with private attributes to avoid scene parser issues
+        self.camera_config = FrankaCameraCfg()
+        self.camera_config._is_tiled_camera = use_tiled_camera
+        self.camera_config._camera_offset = camera_offset
 
     def _update_scene_cfg_with_robot_initial_pose(self, scene_config: Any, pose: Pose) -> Any:
         # We override the default initial pose setting function in order to also set
@@ -113,6 +131,39 @@ class FrankaSceneCfg:
         marker_cfg.markers["frame"].scale = (0.1, 0.1, 0.1)
         marker_cfg.prim_path = "/Visuals/FrameTransformer"
         self.ee_frame.visualizer_cfg = marker_cfg
+
+
+@configclass
+class FrankaCameraCfg:
+    """Configuration for cameras."""
+
+    robot_pov_cam: CameraCfg | TiledCameraCfg = MISSING
+
+    def __post_init__(self):
+        # Get configuration from private attributes set by embodiment constructor
+        # These use getattr with defaults to avoid scene parser treating them as assets
+        is_tiled_camera = getattr(self, "_is_tiled_camera", True)
+        camera_offset = getattr(self, "_camera_offset", _DEFAULT_CAMERA_OFFSET)
+
+        CameraClass = TiledCameraCfg if is_tiled_camera else CameraCfg
+        OffsetClass = CameraClass.OffsetCfg
+
+        common_kwargs = dict(
+            prim_path="{ENV_REGEX_NS}/Robot/panda_hand/RobotPOVCam",
+            update_period=0.0,
+            height=512,
+            width=512,
+            data_types=["rgb"],
+            # TODO: Tune focal length
+            spawn=sim_utils.PinholeCameraCfg(focal_length=18.15, clipping_range=(0.01, 1.0e5)),
+        )
+        offset = OffsetClass(
+            pos=camera_offset.position_xyz,
+            rot=camera_offset.rotation_wxyz,
+            convention="opengl",
+        )
+
+        self.robot_pov_cam = CameraClass(offset=offset, **common_kwargs)
 
 
 @configclass
