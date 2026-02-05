@@ -23,12 +23,19 @@ class PackingTablePickAndPlaceEnvironment(ExampleEnvironmentBase):
         from isaaclab_arena.scene.scene import Scene
         from isaaclab_arena.tasks.pick_and_place_task import PickAndPlaceTask
         from isaaclab_arena.utils.pose import Pose
+        from isaaclab_arena.assets.object_base import ObjectType
+        from isaaclab_arena.assets.object_reference import ObjectReference
 
         background = self.asset_registry.get_asset_by_name("packing_table")()
         pick_up_object = self.asset_registry.get_asset_by_name(args_cli.object)()
         embodiment = self.asset_registry.get_asset_by_name(args_cli.embodiment)(enable_cameras=args_cli.enable_cameras)
         # Goal object
-        destination_location = self.asset_registry.get_asset_by_name("brown_box")()
+        destination_location = ObjectReference(
+            name="destination_location",
+            prim_path="{ENV_REGEX_NS}/packing_table/container_h20",
+            parent_asset=background,
+            object_type=ObjectType.RIGID,
+        )
 
         if args_cli.teleop_device is not None:
             teleop_device = self.device_registry.get_device_by_name(args_cli.teleop_device)()
@@ -45,12 +52,12 @@ class PackingTablePickAndPlaceEnvironment(ExampleEnvironmentBase):
         )
 
         # Placing result box slightly to the other side
-        destination_location.set_initial_pose(
-             Pose(
-                position_xyz=(0.5, 0.2, 0.05),
-                rotation_wxyz=(1.0, 0.0, 0.0, 0.0),
-            )
-        )
+        # destination_location.set_initial_pose(
+        #      Pose(
+        #         position_xyz=(0.5, 0.2, 0.05),
+        #         rotation_wxyz=(1.0, 0.0, 0.0, 0.0),
+        #     )
+        # )
 
         scene = Scene(assets=[background, pick_up_object, destination_location])
         isaaclab_arena_environment = IsaacLabArenaEnvironment(
