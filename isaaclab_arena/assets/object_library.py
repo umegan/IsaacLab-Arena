@@ -230,3 +230,74 @@ class BrownBox(LibraryObject):
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
         super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
+
+@register_asset
+class RedBlock(LibraryObject):
+    """
+    A red block.
+    """
+
+    name = "red_block"
+    tags = ["object"]
+    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/red_block.usd"
+
+    def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
+        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
+
+@register_asset
+class GreenBlock(LibraryObject):
+    """
+    A green block.
+    """
+
+    name = "green_block"
+    tags = ["object"]
+    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/green_block.usd"
+
+    def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
+        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
+
+@register_asset
+class YellowBlock(LibraryObject):
+    """
+    A yellow block.
+    """
+
+    name = "yellow_block"
+    tags = ["object"]
+    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/yellow_block.usd"
+
+    def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
+        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
+
+@register_asset
+class NvidiaBlock(LibraryObject):
+    """
+    An NVIDIA block.
+    """
+
+    name = "nvidia_block"
+    tags = ["object"]
+    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/nvidia_block.usd"
+
+    def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
+        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
+
+@register_asset
+class BlueBlock(LibraryObject):
+    """
+    A blue block.
+    """
+
+    name = "blue_block"
+    tags = ["object"]
+    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/blue_block.usd"
+
+    def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
+        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+
