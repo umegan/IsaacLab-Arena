@@ -3,7 +3,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR
+from isaaclab.sim import RigidBodyPropertiesCfg
+from isaaclab.utils.assets import ISAACLAB_NUCLEUS_DIR, ISAAC_NUCLEUS_DIR
 
 from isaaclab_arena.affordances.openable import Openable
 from isaaclab_arena.affordances.pressable import Pressable
@@ -240,7 +241,9 @@ class RedBlock(LibraryObject):
 
     name = "red_block"
     tags = ["object"]
-    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/red_block.usd"
+    usd_path = f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/red_block.usd"
+    default_prim_path = "{ENV_REGEX_NS}/red_block"
+    scale = (1.0, 1.0, 1.0)
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
         super().__init__(prim_path=prim_path, initial_pose=initial_pose)
@@ -254,10 +257,17 @@ class GreenBlock(LibraryObject):
 
     name = "green_block"
     tags = ["object"]
-    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/green_block.usd"
+    usd_path = f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/green_block.usd"
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
-        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+        super().__init__(
+            prim_path=prim_path,
+            initial_pose=initial_pose,
+            rigid_props=RigidBodyPropertiesCfg(
+                rigid_body_enabled=True,
+                max_depenetration_velocity=100.0,
+            ),
+        )
 
 
 @register_asset
@@ -268,10 +278,17 @@ class YellowBlock(LibraryObject):
 
     name = "yellow_block"
     tags = ["object"]
-    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/yellow_block.usd"
+    usd_path = f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/yellow_block.usd"
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
-        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+        super().__init__(
+            prim_path=prim_path,
+            initial_pose=initial_pose,
+            rigid_props=RigidBodyPropertiesCfg(
+                rigid_body_enabled=True,
+                max_depenetration_velocity=100.0,
+            ),
+        )
 
 
 @register_asset
@@ -282,10 +299,17 @@ class NvidiaBlock(LibraryObject):
 
     name = "nvidia_block"
     tags = ["object"]
-    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/nvidia_block.usd"
+    usd_path = f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/nvidia_block.usd"
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
-        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+        super().__init__(
+            prim_path=prim_path,
+            initial_pose=initial_pose,
+            rigid_props=RigidBodyPropertiesCfg(
+                rigid_body_enabled=True,
+                max_depenetration_velocity=100.0,
+            ),
+        )
 
 
 @register_asset
@@ -296,8 +320,16 @@ class BlueBlock(LibraryObject):
 
     name = "blue_block"
     tags = ["object"]
-    usd_path = f"{ISAACLAB_NUCLEUS_DIR}/Props/Blocks/blue_block.usd"
+    usd_path = f"{ISAAC_NUCLEUS_DIR}/Props/Blocks/blue_block.usd"
 
     def __init__(self, prim_path: str | None = None, initial_pose: Pose | None = None):
-        super().__init__(prim_path=prim_path, initial_pose=initial_pose)
+        super().__init__(
+            prim_path=prim_path,
+            initial_pose=initial_pose,
+            rigid_props=RigidBodyPropertiesCfg(
+                rigid_body_enabled=True,
+                max_depenetration_velocity=100.0,
+            ),
+        )
+
 
