@@ -46,18 +46,10 @@ class PackingTablePickAndPlaceEnvironment(ExampleEnvironmentBase):
         # Placing object slightly to the side
         pick_up_object.set_initial_pose(
             Pose(
-                position_xyz=(0.5, -0.2, 0.1),
-                rotation_wxyz=(1.0, 0.0, 0.0, 0.0),
+                position_xyz=(0.59, 0, 0.1),
+                rotation_wxyz=(0.70711, 0.0, 0.0, 0.70711),
             )
         )
-
-        # Placing result box slightly to the other side
-        # destination_location.set_initial_pose(
-        #      Pose(
-        #         position_xyz=(0.5, 0.2, 0.05),
-        #         rotation_wxyz=(1.0, 0.0, 0.0, 0.0),
-        #     )
-        # )
 
         scene = Scene(assets=[background, pick_up_object, destination_location])
         isaaclab_arena_environment = IsaacLabArenaEnvironment(
@@ -71,8 +63,8 @@ class PackingTablePickAndPlaceEnvironment(ExampleEnvironmentBase):
 
     @staticmethod
     def add_cli_args(parser: argparse.ArgumentParser) -> None:
-        parser.add_argument("--object", type=str, default="tomato_soup_can")
+        parser.add_argument("--object", type=str, default="power_drill")
         parser.add_argument("--embodiment", type=str, default="franka")
         # NOTE(alexmillane, 2025.09.04): We need a teleop device argument in order
         # to be used in the record_demos.py script.
-        parser.add_argument("--teleop_device", type=str, default=None)
+        parser.add_argument("--teleop_device", type=str, default="keyboard")
